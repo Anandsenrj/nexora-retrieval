@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {chunkPages,bm25,fuse,localVector,cosine,extractive,signToken,verifyToken,passwordHash,passwordCheck} from '../src/core.js';
+test('chunking preserves page and overlap',()=>{const c=chunkPages([{page:3,text:'one two three four five six seven'}],4,1);assert.equal(c.length,2);assert.equal(c[1].page,3);assert.equal(c[1].text,'four five six seven');});
+test('BM25 ranks exact technical terms',()=>{const c=bm25('Qdrant',[{id:'a',text:'Qdrant vector database'},{id:'b',text:'Mongo metadata'}]);assert.equal(c[0].id,'a');assert.equal(c.length,1);});
+test('rank fusion rewards agreement',()=>assert.equal(fuse([{id:'a'},{id:'b'}],[{id:'b'},{id:'c'}])[0].id,'b'));
+test('local vectors deterministic',()=>assert.ok(cosine(localVector('hello world'),localVector('hello world'))>0.999));
+test('extractive citation and abstention',()=>{const x=extractive('What stores vectors?',[{id:'a',text:'Qdrant stores vectors.',page:2}]);assert.equal(x.citations[0].page,2);assert.equal(extractive('moon',[{text:'Qdrant stores vectors.'}]).abstained,true);});
+test('JWT tampering and password checks',()=>{const t=signToken('user','secret');assert.equal(verifyToken(t,'secret'),'user');assert.throws(()=>verifyToken(t+'x','secret'));const p=passwordHash('password123');assert.ok(passwordCheck('password123',p));assert.ok(!passwordCheck('bad',p));});
+import {readFile} from 'node:fs/promises';import {spawnSync} from 'node:child_process';import {extract} from '../src/core.js';
+test('PDF extraction preserves page citations',{skip:spawnSync('pdftotext',['-v']).error?'Poppler not installed':false},async()=>{const pages=await extract(await readFile(new URL('../samples/page-citation-demo.pdf',import.meta.url)),'demo.pdf');assert.equal(pages.length,2);assert.match(pages[1].text,/Qdrant/);const chunks=chunkPages(pages);assert.equal(extractive('Qdrant embeddings',chunks).citations[0].page,2);});

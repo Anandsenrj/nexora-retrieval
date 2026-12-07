@@ -1,0 +1,23 @@
+services:
+  app:
+    build:
+      context: .
+      target: local
+    environment:
+      MODE: local
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      JWT_SECRET: ${JWT_SECRET:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_API_KEY: ${AI_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-384}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - local_data:/app/data
+    init: true
+    restart: unless-stopped
+volumes:
+  local_data:

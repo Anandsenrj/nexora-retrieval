@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      target: cloud
+    env_file: .env
+    environment:
+      MODE: cloud
+      HOST: 0.0.0.0
+      PORT: 8080
+      MONGO_URL: mongodb://mongo:27017/nexora
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      - mongo
+      - redis
+      - qdrant
+    ports:
+      - '127.0.0.1:8080:8080'
+    init: true
+    restart: unless-stopped
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+volumes:
+  mongo_data:
+  qdrant_data:

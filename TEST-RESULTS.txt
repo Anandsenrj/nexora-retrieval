@@ -1,0 +1,74 @@
+
+> nexora-retrieval@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: local REST end-to-end, tenant isolation, caching, history, deletion and restart
+ok 1 - local REST end-to-end, tenant isolation, caching, history, deletion and restart
+  ---
+  duration_ms: 232.060291
+  type: 'test'
+  ...
+# Subtest: chunking preserves page and overlap
+ok 2 - chunking preserves page and overlap
+  ---
+  duration_ms: 0.98866
+  type: 'test'
+  ...
+# Subtest: BM25 ranks exact technical terms
+ok 3 - BM25 ranks exact technical terms
+  ---
+  duration_ms: 0.95598
+  type: 'test'
+  ...
+# Subtest: rank fusion rewards agreement
+ok 4 - rank fusion rewards agreement
+  ---
+  duration_ms: 0.287503
+  type: 'test'
+  ...
+# Subtest: local vectors deterministic
+ok 5 - local vectors deterministic
+  ---
+  duration_ms: 1.106838
+  type: 'test'
+  ...
+# Subtest: extractive citation and abstention
+ok 6 - extractive citation and abstention
+  ---
+  duration_ms: 1.846242
+  type: 'test'
+  ...
+# Subtest: JWT tampering and password checks
+ok 7 - JWT tampering and password checks
+  ---
+  duration_ms: 165.509727
+  type: 'test'
+  ...
+# Subtest: PDF extraction preserves page citations
+ok 8 - PDF extraction preserves page citations
+  ---
+  duration_ms: 49.459903
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.389925
+
+> nexora-retrieval@1.0.0 evaluate
+> node evaluation/evaluate.js
+
+Synthetic smoke benchmark only; not a research result. Local hashed lexical vectors, not semantic embeddings.
+┌─────────┬───────────┬───────────┬────────────────────┬─────┬────────────────────┬─────────────────────┐
+│ (index) │ strategy  │ recallAt3 │ precisionAt3       │ MRR │ abstentionAccuracy │ meanLatencyMs       │
+├─────────┼───────────┼───────────┼────────────────────┼─────┼────────────────────┼─────────────────────┤
+│ 0       │ 'dense'   │ 1         │ 0.3333333333333333 │ 1   │ 1                  │ 0.7342078333333326  │
+│ 1       │ 'keyword' │ 1         │ 0.3333333333333333 │ 1   │ 1                  │ 0.14808833333333382 │
+│ 2       │ 'hybrid'  │ 1         │ 0.3333333333333333 │ 1   │ 1                  │ 0.20503583333333353 │
+└─────────┴───────────┴───────────┴────────────────────┴─────┴────────────────────┴─────────────────────┘

@@ -1,0 +1,2 @@
+NEXORA knowledge base
+The document retrieval engine uses Qdrant for vector similarity search. MongoDB stores document metadata and conversation history. Redis caches retrieval results for five minutes. Original uploaded files are stored in an S3 object bucket. The system supports PDF, TXT and Markdown files up to ten megabytes. The answer engine attaches citations to evidence excerpts and abstains when no supporting text is found.

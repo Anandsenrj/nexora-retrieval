@@ -1,0 +1,4 @@
+# Replace with your actual domain; point its DNS A/AAAA record to the server.
+retrieval.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
